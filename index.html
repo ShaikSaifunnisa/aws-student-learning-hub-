@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A student-friendly interactive roadmap to learn Amazon Web Services, practise cloud skills and build projects.">
+<title>AWS Student Learning Hub</title>
+<style>
+:root{--navy:#081426;--panel:#101f38;--panel2:#152945;--ink:#eef5ff;--muted:#a9bad2;--cyan:#55d6ff;--orange:#ffad42;--green:#73e2b2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#18345a 0,transparent 32%),var(--navy);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.6}
+a{color:inherit}.wrap{width:min(1120px,92%);margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}.brand{font-weight:800;letter-spacing:.2px}.brand span{color:var(--orange)}.nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:14px}.nav a:hover{color:white}
+.hero{padding:58px 0 48px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.04;margin:14px 0}.hero h1 em{font-style:normal;color:var(--cyan)}.hero p{color:var(--muted);font-size:17px;max-width:590px}.btn{display:inline-block;background:var(--orange);color:#182238;text-decoration:none;font-weight:800;padding:13px 20px;border-radius:12px;margin:12px 8px 0 0;box-shadow:0 8px 25px #ffad4230}.btn.alt{background:#1a3152;color:var(--ink);border:1px solid #345477;box-shadow:none}
+.hero-art{min-height:330px;position:relative;display:grid;place-items:center}.orb{width:min(310px,75vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6ce4ff,#2871b9 38%,#182e5c 70%);box-shadow:0 0 90px #36b9ff55;animation:float 5s ease-in-out infinite;display:grid;place-items:center}.orb svg{width:72%;filter:drop-shadow(0 12px 16px #06132988)}.bubble{position:absolute;background:#172b49;border:1px solid #355477;border-radius:14px;padding:10px 14px;font-size:13px;box-shadow:0 10px 30px #0004;animation:float 4s ease-in-out infinite}.b1{top:15%;left:0}.b2{right:0;top:27%;animation-delay:1s}.b3{bottom:12%;left:13%;animation-delay:1.5s}@keyframes float{50%{transform:translateY(-12px)}}
+.section{padding:48px 0}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px}.section h2{font-size:clamp(26px,4vw,38px);margin:5px 0}.section-head p{color:var(--muted);max-width:490px;margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid #284365;border-radius:18px;padding:20px;transition:.25s}.card:hover{transform:translateY(-5px);border-color:#58cfff}.icon{width:46px;height:46px;border-radius:13px;background:#23476a;display:grid;place-items:center;font-size:24px;margin-bottom:12px}.card h3{margin:4px 0 6px}.card p{color:var(--muted);font-size:14px;margin:0}.tag{display:inline-block;margin-top:13px;color:var(--green);font-size:11px;font-weight:800;letter-spacing:1px}
+.roadmap{display:grid;gap:13px;position:relative}.step{display:grid;grid-template-columns:60px 1fr auto;align-items:center;gap:16px;background:#10223c;border:1px solid #284365;border-radius:16px;padding:17px;cursor:pointer;transition:.2s}.step:hover,.step.open{border-color:var(--cyan);background:#142b49}.num{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#1d759e,#253c70);font-weight:900;color:white}.step h3{margin:0 0 3px}.step p{margin:0;color:var(--muted);font-size:14px}.step .plus{font-size:25px;color:var(--cyan)}.details{display:none;grid-column:2/4;color:#d3e4f8;padding:6px 0 4px}.step.open .details{display:block}.details ul{margin:8px 0 0;padding-left:20px}.details a{color:var(--cyan)}.progressbox{background:#0e2039;border:1px solid #284365;border-radius:16px;padding:18px;margin:20px 0}.progressline{height:9px;background:#263b57;border-radius:20px;overflow:hidden;margin:10px 0}.progressline span{display:block;height:100%;width:0;background:linear-gradient(90deg,#4dc9ff,#73e2b2);transition:width .35s}.progressbox small{color:var(--muted)}
+.resources{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.resource{display:flex;gap:14px;align-items:flex-start;background:#10223c;border:1px solid #284365;border-radius:15px;padding:17px;text-decoration:none}.resource:hover{border-color:var(--cyan)}.resource b{display:block}.resource small{color:var(--muted)}.resource .arrow{margin-left:auto;color:var(--cyan)}
+.callout{background:linear-gradient(110deg,#123c5d,#182b50);border:1px solid #31618a;border-radius:20px;padding:25px;display:flex;justify-content:space-between;gap:20px;align-items:center}.callout p{color:#c5d9ee;margin:4px 0 0}.footer{border-top:1px solid #203653;padding:25px 0;color:var(--muted);font-size:12px;margin-top:40px}.footer a{color:var(--cyan)}
+@media(max-width:760px){.nav nav{display:none}.hero{grid-template-columns:1fr;padding-top:34px}.hero-art{min-height:260px}.cards{grid-template-columns:1fr}.resources{grid-template-columns:1fr}.section-head{display:block}.step{grid-template-columns:48px 1fr auto;gap:11px;padding:13px}.num{width:42px;height:42px}.details{grid-column:1/4}.callout{display:block}}
+</style>
+</head>
+<body>
+<header class="wrap nav">
+  <div class="brand">☁️ AWS <span>Student Learning Hub</span></div>
+  <nav><a href="#roadmap">Roadmap</a><a href="#services">AWS services</a><a href="#resources">Resources</a><a href="#projects">Projects</a></nav>
+</header>
+<main>
+<section class="wrap hero">
+ <div>
+  <div class="eyebrow">Your cloud journey starts here</div>
+  <h1>Learn cloud.<br><em>Build the future.</em></h1>
+  <p>A beginner-friendly path to explore Amazon Web Services, practise real cloud skills and build projects step by step. Start with the basics and move at your own pace.</p>
+  <a class="btn" href="#roadmap">Explore the roadmap ↓</a>
+  <a class="btn alt" href="#resources">Free learning resources</a>
+ </div>
+ <div class="hero-art" aria-label="Cloud computing illustration">
+  <div class="orb"><svg viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M58 126h126c24 0 39-15 39-35 0-19-15-34-34-35-8-27-31-44-59-44-30 0-55 20-60 48-22-2-40 13-40 34 0 18 12 32 28 32Z" fill="#F4FBFF"/><path d="M91 101h58M120 72v58m-20-38 20-20 20 20" stroke="#2679B6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="bubble b1">☁️ Cloud fundamentals</div><div class="bubble b2">⚡ Hands-on labs</div><div class="bubble b3">🚀 Build projects</div>
+ </div>
+</section>
+<section class="wrap section" id="roadmap">
+ <div class="section-head"><div><div class="eyebrow">Follow the path</div><h2>Your AWS learning roadmap</h2></div><p>Tap each stage to see what to learn. Tick off stages as you complete them and track your progress.</p></div>
+ <div class="progressbox"><b id="progressText">0 of 6 stages completed</b><div class="progressline"><span id="progressBar"></span></div><small>Your progress is saved in this browser on this device.</small></div>
+ <div class="roadmap" id="roadmapList">
+  <article class="step"><div class="num">01</div><div><h3>Cloud & AWS fundamentals</h3><p>Understand cloud computing and what AWS provides.</p></div><div class="plus">+</div><div class="details">Learn: cloud computing, regions and availability zones, shared responsibility, pricing basics.<ul><li>Understand IaaS, PaaS and SaaS.</li><li>Explore the AWS Management Console and global infrastructure.</li><li>Learn basic security and billing awareness.</li></ul><label><input class="done" type="checkbox"> Mark this stage complete</label></div></article>
+  <article class="step"><div class="num">02</div><div><h3>Core AWS services</h3><p>Discover compute, storage, networking and identity.</p></div><div class="plus">+</div><div class="details">Focus on these beginner services:<ul><li><b>Amazon EC2</b> – virtual servers.</li><li><b>Amazon S3</b> – object storage.</li><li><b>IAM</b> – manage users and permissions.</li><li><b>Amazon VPC</b> – networking in AWS.</li><li><b>AWS Lambda</b> – run code without managing servers.</li></ul><label><input class="done" type="checkbox"> Mark this stage complete</label></div></article>
+  <article class="step"><div class="num">03</div><div><h3>Guided hands-on practice</h3><p>Learn by doing, not only by watching videos.</p></div><div class="plus">+</div><div class="details">Practise with guided learning paths and labs. Start with AWS Educate and AWS Skill Builder. Follow instructions carefully and clean up resources after practice.<ul><li>Launch and understand a simple virtual server in a guided lab.</li><li>Store and organise sample files.</li><li>Explore IAM permissions safely.</li></ul><label><input class="done" type="checkbox"> Mark this stage complete</label></div></article>
+  <article class="step"><div class="num">04</div><div><h3>Build beginner projects</h3><p>Turn your knowledge into something you can demonstrate.</p></div><div class="plus">+</div><div class="details">Project ideas:<ul><li>Host a static portfolio website using Amazon S3.</li><li>Create a simple server-based website with a guided EC2 lab.</li><li>Build a serverless mini application with Lambda.</li></ul>Document your work with screenshots and a clear README on GitHub. <label><input class="done" type="checkbox"> Mark this stage complete</label></div></article>
+  <article class="step"><div class="num">05</div><div><h3>Choose a learning direction</h3><p>Explore the cloud role that interests you.</p></div><div class="plus">+</div><div class="details">Explore cloud support, cloud development, solutions architecture, DevOps and data/AI on cloud. Strengthen Linux, networking, Python and basic security skills. <label><input class="done" type="checkbox"> Mark this stage complete</label></div></article>
+  <article class="step"><div class="num">06</div><div><h3>Certification & career preparation</h3><p>Prepare for an entry-level certification when ready.</p></div><div class="plus">+</div><div class="details">Review the current AWS Certified Cloud Practitioner exam guide before booking. Use official exam-prep materials, practise questions and revise core concepts. Certification is optional; practical skills and projects matter too. <label><input class="done" type="checkbox"> Mark this stage complete</label></div></article>
+ </div>
+</section>
+<section class="wrap section" id="services">
+ <div class="section-head"><div><div class="eyebrow">Know the building blocks</div><h2>Popular AWS services</h2></div><p>These are common services you will meet while learning cloud computing.</p></div>
+ <div class="cards">
+  <div class="card"><div class="icon">🖥️</div><h3>Amazon EC2</h3><p>Rent virtual computers in the cloud to run applications.</p><span class="tag">COMPUTE</span></div>
+  <div class="card"><div class="icon">🪣</div><h3>Amazon S3</h3><p>Store files, images, backups and other objects securely.</p><span class="tag">STORAGE</span></div>
+  <div class="card"><div class="icon">🔐</div><h3>AWS IAM</h3><p>Control who can access AWS resources and what they can do.</p><span class="tag">SECURITY</span></div>
+  <div class="card"><div class="icon">🌐</div><h3>Amazon VPC</h3><p>Create a logically isolated network for your cloud resources.</p><span class="tag">NETWORKING</span></div>
+  <div class="card"><div class="icon">⚡</div><h3>AWS Lambda</h3><p>Run code in response to events without managing servers.</p><span class="tag">SERVERLESS</span></div>
+  <div class="card"><div class="icon">🗄️</div><h3>Amazon RDS</h3><p>Set up and manage relational databases in the cloud.</p><span class="tag">DATABASE</span></div>
+ </div>
+</section>
+<section class="wrap section" id="resources">
+ <div class="section-head"><div><div class="eyebrow">Learn from official sources</div><h2>Free learning resources</h2></div><p>Use official AWS pages for reliable learning material. Some advanced labs, subscriptions and services may have charges.</p></div>
+ <div class="resources">
+  <a class="resource" href="https://skillbuilder.aws/" target="_blank" rel="noopener"><span>🎓</span><span><b>AWS Skill Builder</b><small>Self-paced courses and learning plans.</small></span><span class="arrow">↗</span></a>
+  <a class="resource" href="https://awseducate.com/" target="_blank" rel="noopener"><span>🧑‍🎓</span><span><b>AWS Educate</b><small>Cloud learning for students and beginners.</small></span><span class="arrow">↗</span></a>
+  <a class="resource" href="https://docs.aws.amazon.com/" target="_blank" rel="noopener"><span>📚</span><span><b>AWS Documentation</b><small>Official guides and service references.</small></span><span class="arrow">↗</span></a>
+  <a class="resource" href="https://explore.skillbuilder.aws/learn" target="_blank" rel="noopener"><span>🧭</span><span><b>AWS Learning Plans</b><small>Structured paths for different roles.</small></span><span class="arrow">↗</span></a>
+  <a class="resource" href="https://builder.aws.com/" target="_blank" rel="noopener"><span>🌍</span><span><b>AWS Builder Center</b><small>Community, builder content and student opportunities.</small></span><span class="arrow">↗</span></a>
+  <a class="resource" href="https://aws.amazon.com/certification/" target="_blank" rel="noopener"><span>🏅</span><span><b>AWS Certifications</b><small>Explore current certification paths and exam guides.</small></span><span class="arrow">↗</span></a>
+ </div>
+</section>
+<section class="wrap section" id="projects">
+ <div class="callout"><div><div class="eyebrow">Make your learning visible</div><h2>Build. Document. Share.</h2><p>Choose one small project, write what you learned, and add it to your portfolio.</p></div><a class="btn" href="https://github.com/" target="_blank" rel="noopener">Explore GitHub ↗</a></div>
+</section>
+<section class="wrap section">
+ <div class="card"><h2>⚠️ Learn safely and avoid surprise bills</h2><p>Creating an AWS account is not the same as having every service free. Check the current Free Tier terms and pricing before launching resources. Set up billing alerts, never share passwords or access keys, and delete test resources when finished. Use AWS Educate or guided labs if you do not want to create a personal AWS account yet.</p></div>
+</section>
+</main>
+<footer class="wrap footer">Made as a student learning resource for an AWS workshop. This independent guide is not an official AWS website and is not endorsed by Amazon Web Services. Always check AWS pages for the latest terms, prices and certification details.</footer>
+<script>
+const steps=[...document.querySelectorAll('.step')];
+steps.forEach(step=>{
+ step.addEventListener('click',e=>{
+  if(e.target.matches('input')) return;
+  step.classList.toggle('open');
+  step.querySelector('.plus').textContent=step.classList.contains('open')?'−':'+';
+ });
+});
+const checks=[...document.querySelectorAll('.done')];
+function update(){
+ const count=checks.filter(c=>c.checked).length;
+ document.getElementById('progressText').textContent=`${count} of 6 stages completed`;
+ document.getElementById('progressBar').style.width=(count/6*100)+'%';
+ localStorage.setItem('awsHubProgress',JSON.stringify(checks.map(c=>c.checked)));
+}
+try{const saved=JSON.parse(localStorage.getItem('awsHubProgress')||'[]');checks.forEach((c,i)=>c.checked=!!saved[i]);}catch(e){}
+checks.forEach(c=>c.addEventListener('change',update));update();
+</script>
+</body>
+</html>
